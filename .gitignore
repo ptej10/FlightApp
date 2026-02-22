@@ -1,0 +1,42 @@
+# Build results
+bin/
+obj/
+
+# VS & Rider
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# IIS / misc
+*.tmp
+*.pidb
+*.svclog
+*.scc
+
+# Dotnet
+*.dbmdl
+*.jfm
+
+# Azure
+.publishsettings
+*.Publish.xml
+
+# ReSharper / Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.idea/
+
+# Windows junk
+Thumbs.db
+Desktop.ini

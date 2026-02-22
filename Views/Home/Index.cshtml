@@ -1,0 +1,47 @@
+﻿@model List<FlightApp.Models.FlightInfo>
+
+@{
+    ViewData["Title"] = "Flights";
+}
+
+<h2>Flights</h2>
+
+<p>
+    <a class="btn btn-primary" asp-controller="Flight" asp-action="Add">Add New Flight</a>
+</p>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No flights found. Click <strong>Add New Flight</strong> to create one.</p>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Flight Number</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Price</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+@foreach (var flight in Model)
+{
+            <tr>
+                <td>@flight.FlightNumber</td>
+                <td>@flight.From</td>
+                <td>@flight.To</td>
+                <td>@flight.DepartureDate.ToShortDateString()</td>
+                <td>@flight.Price.ToString("C")</td>
+                <td>
+                    <a asp-controller="Flight" asp-action="Edit" asp-route-id="@flight.Id">Edit</a>
+                    <a asp-controller="Flight" asp-action="Delete" asp-route-id="@flight.Id">Delete</a>
+                </td>
+            </tr>
+}
+        </tbody>
+    </table>
+}
